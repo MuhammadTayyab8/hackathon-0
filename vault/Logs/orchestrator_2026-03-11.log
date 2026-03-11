@@ -1,0 +1,154 @@
+2026-03-11 21:49:40,504 - Orchestrator - INFO - Orchestrator initialized
+2026-03-11 21:49:40,504 - Orchestrator - INFO - Vault path: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault
+2026-03-11 21:49:40,505 - Orchestrator - INFO - Starting Orchestrator
+2026-03-11 21:49:40,505 - Orchestrator - INFO - Check interval: 10s
+2026-03-11 21:49:40,506 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:49:40,507 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:49:40,508 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:49:40,513 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:49:40,514 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:49:40,522 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:49:50,523 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:49:50,525 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:49:50,526 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:49:50,531 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:49:50,532 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:49:50,537 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:50:00,543 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:50:00,546 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:50:00,548 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:50:00,559 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:50:00,560 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:50:00,569 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:50:10,571 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:50:10,573 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:50:10,574 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:50:10,577 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:50:10,578 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:50:10,582 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:50:20,583 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:50:20,587 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:50:20,593 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:50:20,605 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:50:20,606 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:50:20,613 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:50:30,614 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:50:30,617 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:50:30,618 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:50:30,626 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:50:30,627 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:50:30,635 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:50:40,638 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:50:40,641 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:50:40,641 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:50:40,647 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:50:40,647 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:50:40,652 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:50:50,653 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:50:50,655 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:50:50,656 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:50:50,666 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:50:50,666 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:50:50,670 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:51:00,672 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:51:00,674 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:51:00,674 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:51:00,678 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:51:00,679 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:51:00,684 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:51:10,686 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:51:10,688 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:51:10,689 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:51:10,693 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:51:10,693 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:51:10,697 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:51:20,698 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:51:20,700 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:51:20,702 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:51:20,710 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:51:20,711 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:51:20,723 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:51:30,726 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:51:30,727 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:51:30,729 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:51:30,735 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:51:30,736 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:51:30,741 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:51:40,744 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:51:40,752 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:51:40,753 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:51:40,770 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:51:40,771 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:51:40,793 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:51:50,802 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:51:50,804 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:51:50,805 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:51:50,809 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:51:50,809 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:51:50,813 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:52:00,823 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:52:00,835 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:52:00,870 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:52:00,917 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:52:00,931 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:52:00,937 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:52:10,939 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:52:10,941 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:52:10,942 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:52:10,956 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:52:10,957 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:52:10,963 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:52:20,967 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:52:20,969 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:52:20,970 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:52:20,978 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:52:20,979 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:52:20,986 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:52:24,389 - Orchestrator - INFO - Orchestrator stopped by user
+2026-03-11 21:57:16,504 - Orchestrator - INFO - Orchestrator initialized
+2026-03-11 21:57:16,504 - Orchestrator - INFO - Vault path: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault
+2026-03-11 21:57:16,505 - Orchestrator - INFO - Starting Orchestrator
+2026-03-11 21:57:16,505 - Orchestrator - INFO - Check interval: 10s
+2026-03-11 21:57:16,506 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:57:16,506 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:57:16,507 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:57:16,512 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:57:16,512 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:57:16,517 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:57:26,519 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:57:26,522 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:57:26,523 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:57:26,531 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:57:26,532 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:57:26,539 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:57:36,541 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:57:36,545 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:57:36,548 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:57:36,556 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:57:36,557 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:57:36,561 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:57:46,566 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:57:46,568 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:57:46,570 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:57:46,580 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:57:46,581 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:57:46,587 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:57:56,589 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:57:56,593 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:57:56,614 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:57:56,646 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:57:56,650 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:57:56,662 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:58:06,668 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:58:06,670 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:58:06,670 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:58:06,677 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:58:06,677 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:58:06,683 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:58:16,685 - Orchestrator - INFO - Triggering Qwen Code for 1 task(s)
+2026-03-11 21:58:16,688 - Orchestrator - INFO - Processing prompt created: D:\Tayyab\AI-Hackathon\hackathon-0-ai-employee\vault\.qwen_prompt.md
+2026-03-11 21:58:16,689 - Orchestrator - INFO - Manual trigger: Run Qwen Code with the prompt file
+2026-03-11 21:58:16,697 - Orchestrator - WARNING - Qwen Code command not found in PATH
+2026-03-11 21:58:16,698 - Orchestrator - INFO - Tasks ready for manual processing in .qwen_prompt.md
+2026-03-11 21:58:16,705 - Orchestrator - INFO - Dashboard updated
+2026-03-11 21:58:22,753 - Orchestrator - INFO - Orchestrator stopped by user

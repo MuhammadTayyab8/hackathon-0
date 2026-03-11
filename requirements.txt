@@ -1,0 +1,22 @@
+# AI Employee - Python Dependencies
+# Bronze Tier Requirements
+
+# Core dependencies (required for all watchers)
+# No external dependencies needed for base functionality
+
+# Optional: Gmail Watcher dependencies
+# Uncomment if using Gmail integration
+# google-auth==2.37.0
+# google-auth-oauthlib==1.2.1
+# google-auth-httplib2==0.2.0
+# google-api-python-client==2.155.0
+
+# Optional: WhatsApp Watcher dependencies (uses Playwright skill)
+# playwright==1.48.0
+
+# Optional: File system watching (watchdog for event-based watching)
+# watchdog==4.0.2
+
+# Development dependencies
+# pytest==8.3.4
+# pytest-cov==6.0.0
