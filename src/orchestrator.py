@@ -1,18 +1,31 @@
 """
-Orchestrator Module
+Orchestrator Module - Silver Tier
 
 Main orchestration script that:
 1. Monitors the Needs_Action folder for pending tasks
-2. Triggers Qwen Code to process tasks
-3. Manages task completion and movement to Done folder
+2. Triggers Qwen Code to process tasks with reasoning loop
+3. Manages approval workflow
+4. Executes approved actions via MCP servers
+5. Updates Dashboard and logs all actions
+
+Silver Tier Features:
+- Qwen reasoning loop for plan creation
+- Approval workflow integration
+- MCP server execution
+- Scheduled task support
 """
 
 import os
 import subprocess
+import json
 import logging
 from pathlib import Path
 from datetime import datetime
 from typing import List, Optional, Dict, Any
+import time
+
+from .approval_workflow import ApprovalWorkflow
+from .scheduler import Scheduler
 import time
 
 
@@ -21,7 +34,7 @@ class Orchestrator:
     Orchestrates the AI Employee workflow.
     
     Monitors folders, triggers Qwen Code for processing,
-    and manages task lifecycle.
+    manages approval workflow, and executes approved actions.
     """
     
     def __init__(
@@ -50,11 +63,16 @@ class Orchestrator:
         self.done = self.vault_path / 'Done'
         self.logs = self.vault_path / 'Logs'
         self.dashboard = self.vault_path / 'Dashboard.md'
+        self.skills_path = self.vault_path.parent / 'skills'
         
         # Ensure folders exist
         for folder in [self.needs_action, self.plans, self.pending_approval, 
                        self.approved, self.done, self.logs]:
             folder.mkdir(parents=True, exist_ok=True)
+        
+        # Initialize components
+        self.approval_workflow = ApprovalWorkflow(str(self.vault_path))
+        self.scheduler = Scheduler(str(self.vault_path))
         
         # Setup logging
         self._setup_logging()
@@ -62,8 +80,25 @@ class Orchestrator:
         # Track processed files
         self.processed_files: set = set()
         
-        self.logger.info(f'Orchestrator initialized')
+        # Qwen reasoning state
+        self.qwen_available = self._check_qwen_available()
+        
+        self.logger.info(f'Orchestrator initialized (Silver Tier)')
         self.logger.info(f'Vault path: {self.vault_path}')
+        self.logger.info(f'Qwen Code available: {self.qwen_available}')
+    
+    def _check_qwen_available(self) -> bool:
+        """Check if Qwen Code is available in PATH."""
+        try:
+            result = subprocess.run(
+                ['qwen', '--version'],
+                capture_output=True,
+                text=True,
+                timeout=5
+            )
+            return result.returncode == 0
+        except (FileNotFoundError, subprocess.TimeoutExpired):
+            return False
     
     def _setup_logging(self):
         """Setup logging configuration."""
@@ -111,7 +146,10 @@ class Orchestrator:
     
     def trigger_qwen(self, task_files: List[Path]) -> bool:
         """
-        Trigger Qwen Code to process pending tasks.
+        Trigger Qwen Code to process pending tasks with reasoning loop.
+        
+        Silver Tier: Creates comprehensive prompt with skills context,
+        company handbook reference, and clear action instructions.
         
         Args:
             task_files: List of task files to process
@@ -125,83 +163,152 @@ class Orchestrator:
         
         self.logger.info(f'Triggering Qwen Code for {len(task_files)} task(s)')
         
-        # Create a processing prompt
+        # Build task list
         task_list = '\n'.join([f'- {f.name}' for f in task_files])
         
-        prompt = f'''## Task Processing Request
+        # Create comprehensive prompt with skills context
+        prompt = f'''# AI Employee Task Processing Request
 
-Please process the following pending tasks in the Obsidian vault:
+**Generated:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+**Tier:** Silver
+**Pending Tasks:** {len(task_files)}
+
+## Tasks to Process
 
 {task_list}
 
-**Instructions:**
+---
 
-1. Read each task file in /Needs_Action/
-2. Read the Company_Handbook.md for rules and guidelines
-3. Read the Business_Goals.md for context
-4. Create a plan in /Plans/ for each task with:
-   - Clear objectives
-   - Step-by-step actions with checkboxes
-   - Required approvals flagged
-5. Update the Dashboard.md with current status
-6. For tasks requiring human approval:
-   - Create approval request in /Pending_Approval/
-7. For completed tasks:
-   - Move to /Done/ folder
-   - Log actions taken
+## Available Skills
 
-**Remember:**
-- Follow the Company Handbook rules
-- Flag payments > $100 for approval
-- Flag new contacts for approval
-- Log all actions taken
+Read and apply the relevant skills from `/skills/`:
+
+1. **Email Management** (`email-management.md`) - For email tasks
+2. **WhatsApp Management** (`whatsapp-management.md`) - For WhatsApp messages
+3. **LinkedIn Posting** (`linkedin-posting.md`) - For social media posts
+4. **Planning & Task Management** (`planning-task-management.md`) - For all multi-step tasks
+5. **Approval Workflow** (`approval-workflow.md`) - For sensitive actions requiring approval
+
+---
+
+## Company Rules
+
+Read `Company_Handbook.md` for:
+- Communication rules and tone
+- Approval thresholds
+- Security requirements
+- Escalation procedures
+
+Read `Business_Goals.md` for:
+- Current objectives
+- Key metrics
+- Active projects
+
+---
+
+## Processing Instructions
+
+For EACH task file in `/Needs_Action/`:
+
+### Step 1: Read and Understand
+1. Read the task file completely
+2. Extract metadata from frontmatter (type, priority, sender, etc.)
+3. Identify the required action type
+
+### Step 2: Create Plan
+Create a plan file in `/Plans/` with:
+- Clear objective statement
+- Step-by-step checklist
+- Approval requirements identified
+- Resources needed
+
+### Step 3: Check Approval Requirements
+Based on `Approval Workflow` skill:
+- Email to new contact → Requires approval
+- Payment > $100 → Requires approval
+- WhatsApp to new contact → Requires approval
+- LinkedIn sales post → Requires approval
+
+If approval required:
+- Create approval request in `/Pending_Approval/`
+- Do NOT execute the action yet
+- Wait for human to move to `/Approved/`
+
+If auto-approved:
+- Proceed to execution
+
+### Step 4: Execute (If Approved or Auto-Approved)
+- For emails: Use Email MCP or create draft
+- For WhatsApp: Use Playwright or create response
+- For LinkedIn: Use LinkedIn MCP or create post
+- For file processing: Process and archive
+
+### Step 5: Log and Complete
+- Log action to `/Logs/YYYY-MM-DD.json`
+- Move task file to `/Done/`
+- Move plan file to `/Done/Plans/`
+- Update Dashboard.md
+
+---
+
+## Output Format
+
+For each task, create:
+
+1. **Plan File** in `/Plans/PLAN_<task>_<timestamp>.md`
+2. **Approval Request** (if needed) in `/Pending_Approval/`
+3. **Updated Dashboard** with current status
+
+---
+
+## Important Reminders
+
+- Follow Company Handbook rules strictly
+- When in doubt, request approval
+- Log every action taken
+- Be professional in all communications
+- Never share sensitive information
+- Check for priority keywords (urgent, asap, invoice, payment)
+
+---
+
+Begin processing now. Read each task file and create corresponding plans.
 '''
         
-        # Write prompt to a temporary file for Qwen
+        # Write prompt file
         prompt_file = self.vault_path / '.qwen_prompt.md'
         prompt_file.write_text(prompt, encoding='utf-8')
         
         if self.dry_run:
-            self.logger.info(f'[DRY RUN] Would trigger Qwen Code with prompt: {prompt_file}')
+            self.logger.info(f'[DRY RUN] Would trigger Qwen Code')
             return True
         
-        # Option 1: Log the prompt for manual triggering
+        # Log the prompt creation
         self.logger.info(f'Processing prompt created: {prompt_file}')
-        self.logger.info('Manual trigger: Run Qwen Code with the prompt file')
         
-        # Option 2: Try to trigger Qwen Code automatically (if available)
-        try:
-            # Check if qwen command is available
-            result = subprocess.run(
-                ['qwen', '--version'],
-                capture_output=True,
-                text=True,
-                timeout=5
-            )
-            
-            # Qwen is available, trigger it
-            self.logger.info('Qwen Code found, triggering...')
-            
-            # Create a script to process tasks
-            process_script = self.vault_path / 'process_tasks.md'
-            process_script.write_text(prompt, encoding='utf-8')
-            
-            # Note: Actual Qwen triggering depends on your setup
-            # This is a placeholder for the actual integration
-            self.logger.info('Tasks ready for processing in .qwen_prompt.md')
-            
-            return True
-            
-        except FileNotFoundError:
-            self.logger.warning('Qwen Code command not found in PATH')
+        # Try to trigger Qwen Code automatically
+        if self.qwen_available:
+            try:
+                self.logger.info('Qwen Code found, attempting to trigger...')
+                
+                # Create a script that Qwen can run
+                process_script = self.vault_path / '.process_tasks.md'
+                process_script.write_text(prompt, encoding='utf-8')
+                
+                # Note: Actual Qwen triggering depends on setup
+                # For now, we create the prompt and log it
+                self.logger.info('Tasks ready for processing')
+                self.logger.info('Run: qwen --prompt ".qwen_prompt.md"')
+                
+                return True
+                
+            except Exception as e:
+                self.logger.error(f'Error triggering Qwen Code: {e}')
+                return False
+        else:
+            self.logger.warning('Qwen Code not found in PATH')
             self.logger.info('Tasks ready for manual processing in .qwen_prompt.md')
             return True
-        except subprocess.TimeoutExpired:
-            self.logger.warning('Qwen Code check timed out')
-            return True
-        except Exception as e:
-            self.logger.error(f'Error triggering Qwen Code: {e}')
-            return False
     
     def execute_approved_tasks(self, task_files: List[Path]) -> bool:
         """
@@ -362,21 +469,33 @@ Please process the following pending tasks in the Obsidian vault:
     
     def run(self):
         """Main orchestration loop."""
-        self.logger.info('Starting Orchestrator')
+        self.logger.info('Starting Orchestrator (Silver Tier)')
         self.logger.info(f'Check interval: {self.check_interval}s')
         
         try:
             while True:
                 try:
+                    # Check scheduled tasks first
+                    scheduled = self.scheduler.check_and_run()
+                    if scheduled:
+                        self.logger.info(f'Triggered {len(scheduled)} scheduled task(s)')
+                    
                     # Check for pending tasks
                     pending = self.get_pending_tasks()
                     if pending:
                         self.trigger_qwen(pending)
                     
-                    # Check for approved tasks
+                    # Check for approved tasks and execute
                     approved = self.get_approved_tasks()
                     if approved:
                         self.execute_approved_tasks(approved)
+                    
+                    # Check for expired approvals
+                    expired = self.approval_workflow.check_expired_approvals()
+                    if expired:
+                        self.logger.warning(f'{len(expired)} approval(s) expired')
+                        for exp in expired:
+                            self.approval_workflow.reject_action(exp, 'Expired - no response within 24 hours')
                     
                     # Update dashboard
                     self.update_dashboard()

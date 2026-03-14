@@ -2,6 +2,7 @@
 
 ## 1. Implementation Quality
 
+* We have using qwen code instead of claude code as a brain
 * All implemented functionality **must be fully working and logically correct**.
 * Do **not leave broken, incomplete, or placeholder implementations**.
 * Ensure the feature works **end-to-end before moving to the next tier**.

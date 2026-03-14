@@ -5,13 +5,23 @@ Monitors Gmail for new unread messages and creates action files.
 Uses Gmail API for accessing emails.
 
 Setup Instructions:
-1. Enable Gmail API in Google Cloud Console
-2. Download credentials.json
-3. Run once to authorize: python gmail_watcher.py --auth
+1. Go to Google Cloud Console (console.cloud.google.com)
+2. Create new project or select existing
+3. Enable Gmail API
+4. Create OAuth 2.0 credentials (Desktop app)
+5. Download credentials.json to project root
+6. Run: python gmail_watcher.py --auth
+7. Sign in and grant permissions
+
+Silver Tier Features:
+- Priority keyword detection
+- Known contact auto-approval flagging
+- Full email content extraction
 """
 
 import os
 import base64
+import json
 from pathlib import Path
 from datetime import datetime
 from typing import List, Dict, Any, Optional

@@ -1,10 +1,12 @@
 [project]
 name = "ai-employee"
-version = "0.1.0"
-description = "Personal AI FTE System - Bronze Tier"
+version = "0.2.0"
+description = "Personal AI FTE System - Silver Tier"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "playwright>=1.48.0",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -20,11 +22,11 @@ gmail = [
     "google-auth-httplib2>=0.2.0",
     "google-api-python-client>=2.155.0",
 ]
-whatsapp = [
-    "playwright>=1.48.0",
-]
 watcher = [
     "watchdog>=4.0.2",
+]
+mcp = [
+    "fastmcp>=0.1.0",
 ]
 dev = [
     "pytest>=8.3.4",

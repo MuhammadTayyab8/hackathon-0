@@ -1,0 +1,64 @@
+# AI Employee .gitignore
+
+## Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+## UV
+uv.lock
+
+## Obsidian Vault - Sensitive Data
+vault/.whatsapp_session/
+vault/.linkedin_session/
+vault/.qwen_prompt.md
+vault/.process_tasks.md
+
+## Credentials & Secrets
+credentials.json
+token.json
+*.pem
+*.key
+.env
+.env.local
+.env.*.local
+
+## Logs
+*.log
+vault/Logs/
+
+## IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+## OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## Temporary Files
+*.tmp
+*.bak
+*.temp
+
+## MCP Server Sessions
+.mcp_sessions/
+
+## Browser Data
+*.localstorage
+*.localstorage-journal
